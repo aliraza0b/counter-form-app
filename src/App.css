@@ -1,0 +1,166 @@
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  overflow-x: hidden;
+  background: linear-gradient(45deg, #667eea, #764ba2); /* Professional gradient */
+}
+
+.app-container {
+  padding: 20px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  box-sizing: border-box;
+  position: relative;
+  z-index: 1;
+}
+
+.app-container h1 {
+  color: #e3ffff; 
+  font-size: 2.5rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 30px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+}
+
+
+.background-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1;
+}
+
+/* New Flex Container for Side-by-Side Layout */
+.cards-container {
+  display: flex;
+  justify-content: space-around; /* Even spacing between cards */
+  align-items: flex-start; /* Align tops */
+  gap: 20px; /* Space between cards */
+  width: 100%;
+  max-width: 1200px; /* Limit max width for large screens */
+  flex-wrap: wrap; /* Allow wrapping on smaller screens */
+}
+
+.counter-card, .form-card {
+  background: rgba(255, 255, 255, 0.9); /* Glassmorphism effect */
+  backdrop-filter: blur(10px); /* Blur for modern look */
+  border: 1px solid rgba(255, 255, 255, 0.2); /* Soft border */
+  border-radius: 20px; /* Rounded corners */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(255, 255, 255, 0.1); /* Deeper shadow with glow */
+  padding: 30px;
+  width: 350px; /* Fixed width for each card */
+  margin: 0; /* Remove individual margins since container handles spacing */
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  position: relative;
+  flex: 1; /* Allow cards to grow equally */
+  min-width: 300px; /* Minimum width to prevent squishing */
+}
+
+.counter-card::before, .form-card::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  width: 20px;
+  height: 20px;
+  background: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHZpZXdCb3g9IjAgMCAyMCAyMCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTEwIDJDMTMuMzA5IDIgMTYgNC42OTEgMTYgOEgxNFYxMEgxOFY4QzE4IDEyLjIwOSAxNS4zMDkgMTggMTIgMThTNiAxNS4yMDkgNiAxMlYxMEg4VjEyQzggNC42OTEgMTAuNjkxIDIgMTQgMnoiIGZpbGw9IiMyODc0ZjAiLz4KPC9zdmc+') no-repeat; /* Simple icon placeholder */
+  opacity: 0.7;
+}
+
+.counter-card:hover, .form-card:hover {
+  transform: translateY(-8px); /* Lift effect */
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(0, 123, 255, 0.3); /* Enhanced glow */
+  border-color: rgba(0, 123, 255, 0.5);
+}
+
+.counter-value { transition: all 0.3s ease; font-size: 1.5rem; color: #2c3e50; }
+.animate-counter { animation: counterAnimation 0.5s ease; }
+
+@keyframes counterAnimation {
+  0% { transform: scale(1); opacity: 0.5; }
+  50% { transform: scale(1.1); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.settings { display: flex; gap: 10px; margin-bottom: 15px; flex-wrap: wrap; }
+.settings label { font-size: 14px; color: #495057; }
+.settings input { width: 50px; padding: 5px; border-radius: 5px; border: 1px solid #ccc; }
+
+.button-group { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.button-group button {
+  padding: 10px 15px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s;
+  min-width: 80px;
+}
+
+/* Specific Button Colors */
+.increment-button { background: #28a745; color: white; } /* Green for increment */
+.increment-button:hover { background: #218838; transform: scale(1.05); }
+
+.decrement-button { background: #dc3545; color: white; } /* Red for decrement */
+.decrement-button:hover:not(:disabled) { background: #c82333; transform: scale(1.05); }
+
+.reset-button { background: #fd7e14; color: white; } /* Orange for reset */
+.reset-button:hover { background: #e8680f; transform: scale(1.05); }
+
+.submit-button { background: #28a745; color: white; } /* Green for submit */
+.submit-button:hover:not(:disabled) { background: #218838; transform: scale(1.05); }
+
+.export-button { background: #007bff; color: white; } /* Blue for export */
+.export-button:hover { background: #0056b3; transform: scale(1.05); }
+
+.button-group button:disabled { background: #6c757d; cursor: not-allowed; transform: none; }
+
+.form-group { margin-bottom: 15px; text-align: left; }
+.form-group label { font-weight: bold; color: #495057; }
+.form-group input, .form-group textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  transition: border-color 0.3s;
+  font-size: 16px;
+}
+.form-group input:focus, .form-group textarea:focus { border-color: #007bff; outline: none; box-shadow: 0 0 5px rgba(0, 123, 255, 0.3); }
+
+.progress-bar { height: 5px; background: #e9ecef; border-radius: 5px; margin-top: 5px; overflow: hidden; }
+.progress { height: 100%; background: linear-gradient(90deg, #28a745, #20c997); border-radius: 5px; transition: width 0.3s; }
+
+.error-message { color: #dc3545; font-size: 14px; margin-top: 5px; }
+.success-message { color: #28a745; font-weight: bold; text-align: center; margin-bottom: 15px; }
+
+.history, .submitted-data { margin-top: 20px; text-align: left; }
+.history ul { list-style: none; padding: 0; }
+.history li, .submission-item { padding: 8px 0; border-bottom: 1px solid #eee; font-size: 14px; }
+
+/* Responsiveness: Stack cards on smaller devices */
+@media (max-width: 768px) { /* Tablets and below */
+  .cards-container {
+    flex-direction: column; /* Stack vertically */
+    align-items: center; /* Center align */
+    gap: 20px;
+  }
+  .counter-card, .form-card {
+    width: 90%; /* Full width on mobile */
+    max-width: 400px; /* Prevent too wide */
+  }
+  .app-container h1 { font-size: 2rem; }
+}
+
+@media (max-width: 480px) { /* Phones */
+  .counter-card, .form-card {
+    padding: 20px; /* Reduce padding for small screens */
+  }
+  .settings { flex-direction: column; align-items: flex-start; }
+  .button-group { flex-direction: column; width: 100%; }
+  .button-group button { width: 100%; margin-bottom: 10px; }
+}
